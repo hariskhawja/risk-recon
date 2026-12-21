@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-labelledby="title description">
+  <title id="title">Simulator-II Profile Statistics</title>
+  <desc id="description">One profiling run with 1,000,000 paths. Normal sampling and RNG: 62.6%, 34.8596 seconds. Portfolio and compounding: 20.1%, 11.1911 seconds. Other and profiler cost: 17.3%, 9.6453 seconds.</desc>
+  <rect width="900" height="470" fill="#0a101b"/>
+  <rect x="24" y="24" width="852" height="422" rx="16" fill="#121c2b" stroke="#314056"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#edf4ff">
+    <text x="56" y="78" font-size="32" font-weight="700">Simulator-II Profile Statistics</text>
+    <text x="56" y="110" font-size="16" fill="#b4c3d9">Sample size: 1 profiling run · 1,000,000 paths × 252 trading days · Seed 42 · 55.6961 s total</text>
+    <g stroke="#314056">
+      <path d="M300 188V365 M410 188V365 M520 188V365 M630 188V365 M740 188V365"/>
+    </g>
+    <g font-size="13" fill="#b4c3d9" text-anchor="middle">
+      <text x="300" y="181">0%</text><text x="410" y="181">25%</text><text x="520" y="181">50%</text>
+      <text x="630" y="181">75%</text><text x="740" y="181">100%</text>
+    </g>
+    <g font-size="16">
+      <text x="56" y="227">Normal sampling + RNG</text>
+      <text x="56" y="285">Portfolio + compounding</text>
+      <text x="56" y="343">Other + profiler cost</text>
+      <rect x="300" y="207" width="275.44" height="28" rx="4" fill="#508dff"/>
+      <rect x="300" y="265" width="88.44" height="28" rx="4" fill="#5cacc9"/>
+      <rect x="300" y="323" width="76.12" height="28" rx="4" fill="#8596ae"/>
+      <text x="587" y="227" font-weight="700">62.6% · 34.8596 s</text>
+      <text x="400" y="285">20.1% · 11.1911 s</text>
+      <text x="388" y="343">17.3% · 9.6453 s</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,274 @@
+{
+    "paths":  1000000,
+    "trading_days":  252,
+    "seed":  42,
+    "trials_per_configuration":  5,
+    "model_directory":  "analysis/exports",
+    "timing":  "Simulation-only timings. One trial per configuration per round; odd rounds run in results order and even rounds reverse it.",
+    "results":  [
+                    {
+                        "simulator":  "Simulator-base",
+                        "workers":  null,
+                        "trials":  [
+                                       {
+                                           "trial":  1,
+                                           "simulation_seconds":  23.1507,
+                                           "paths_per_second":  43195
+                                       },
+                                       {
+                                           "trial":  2,
+                                           "simulation_seconds":  22.5979,
+                                           "paths_per_second":  44252
+                                       },
+                                       {
+                                           "trial":  3,
+                                           "simulation_seconds":  23.1502,
+                                           "paths_per_second":  43196
+                                       },
+                                       {
+                                           "trial":  4,
+                                           "simulation_seconds":  23.2881,
+                                           "paths_per_second":  42940
+                                       },
+                                       {
+                                           "trial":  5,
+                                           "simulation_seconds":  22.7693,
+                                           "paths_per_second":  43919
+                                       }
+                                   ],
+                        "median_simulation_seconds":  23.1502,
+                        "median_paths_per_second":  43196
+                    },
+                    {
+                        "simulator":  "Simulator-I",
+                        "workers":  null,
+                        "trials":  [
+                                       {
+                                           "trial":  1,
+                                           "simulation_seconds":  23.5551,
+                                           "paths_per_second":  42454
+                                       },
+                                       {
+                                           "trial":  2,
+                                           "simulation_seconds":  23.462,
+                                           "paths_per_second":  42622
+                                       },
+                                       {
+                                           "trial":  3,
+                                           "simulation_seconds":  22.6504,
+                                           "paths_per_second":  44149
+                                       },
+                                       {
+                                           "trial":  4,
+                                           "simulation_seconds":  22.8825,
+                                           "paths_per_second":  43701
+                                       },
+                                       {
+                                           "trial":  5,
+                                           "simulation_seconds":  22.6418,
+                                           "paths_per_second":  44166
+                                       }
+                                   ],
+                        "median_simulation_seconds":  22.8825,
+                        "median_paths_per_second":  43701
+                    },
+                    {
+                        "simulator":  "Simulator-II",
+                        "workers":  null,
+                        "trials":  [
+                                       {
+                                           "trial":  1,
+                                           "simulation_seconds":  23.2932,
+                                           "paths_per_second":  42931
+                                       },
+                                       {
+                                           "trial":  2,
+                                           "simulation_seconds":  22.2193,
+                                           "paths_per_second":  45006
+                                       },
+                                       {
+                                           "trial":  3,
+                                           "simulation_seconds":  21.3928,
+                                           "paths_per_second":  46745
+                                       },
+                                       {
+                                           "trial":  4,
+                                           "simulation_seconds":  22.4059,
+                                           "paths_per_second":  44631
+                                       },
+                                       {
+                                           "trial":  5,
+                                           "simulation_seconds":  22.5984,
+                                           "paths_per_second":  44251
+                                       }
+                                   ],
+                        "median_simulation_seconds":  22.4059,
+                        "median_paths_per_second":  44631
+                    },
+                    {
+                        "simulator":  "Simulator-III",
+                        "workers":  null,
+                        "trials":  [
+                                       {
+                                           "trial":  1,
+                                           "simulation_seconds":  14.9158,
+                                           "paths_per_second":  67043
+                                       },
+                                       {
+                                           "trial":  2,
+                                           "simulation_seconds":  15.3835,
+                                           "paths_per_second":  65005
+                                       },
+                                       {
+                                           "trial":  3,
+                                           "simulation_seconds":  13.8758,
+                                           "paths_per_second":  72068
+                                       },
+                                       {
+                                           "trial":  4,
+                                           "simulation_seconds":  14.3703,
+                                           "paths_per_second":  69588
+                                       },
+                                       {
+                                           "trial":  5,
+                                           "simulation_seconds":  15.4853,
+                                           "paths_per_second":  64577
+                                       }
+                                   ],
+                        "median_simulation_seconds":  14.9158,
+                        "median_paths_per_second":  67043
+                    },
+                    {
+                        "simulator":  "Simulator-IV",
+                        "workers":  6,
+                        "trials":  [
+                                       {
+                                           "trial":  1,
+                                           "simulation_seconds":  4.2794,
+                                           "paths_per_second":  233679
+                                       },
+                                       {
+                                           "trial":  2,
+                                           "simulation_seconds":  4.5542,
+                                           "paths_per_second":  219577
+                                       },
+                                       {
+                                           "trial":  3,
+                                           "simulation_seconds":  3.0928,
+                                           "paths_per_second":  323337
+                                       },
+                                       {
+                                           "trial":  4,
+                                           "simulation_seconds":  6.2532,
+                                           "paths_per_second":  159919
+                                       },
+                                       {
+                                           "trial":  5,
+                                           "simulation_seconds":  4.2418,
+                                           "paths_per_second":  235749
+                                       }
+                                   ],
+                        "median_simulation_seconds":  4.2794,
+                        "median_paths_per_second":  233679
+                    },
+                    {
+                        "simulator":  "Simulator-IV",
+                        "workers":  8,
+                        "trials":  [
+                                       {
+                                           "trial":  1,
+                                           "simulation_seconds":  3.7085,
+                                           "paths_per_second":  269654
+                                       },
+                                       {
+                                           "trial":  2,
+                                           "simulation_seconds":  4.5384,
+                                           "paths_per_second":  220343
+                                       },
+                                       {
+                                           "trial":  3,
+                                           "simulation_seconds":  3.5751,
+                                           "paths_per_second":  279716
+                                       },
+                                       {
+                                           "trial":  4,
+                                           "simulation_seconds":  4.7553,
+                                           "paths_per_second":  210291
+                                       },
+                                       {
+                                           "trial":  5,
+                                           "simulation_seconds":  6.0386,
+                                           "paths_per_second":  165600
+                                       }
+                                   ],
+                        "median_simulation_seconds":  4.5384,
+                        "median_paths_per_second":  220343
+                    },
+                    {
+                        "simulator":  "Simulator-IV",
+                        "workers":  10,
+                        "trials":  [
+                                       {
+                                           "trial":  1,
+                                           "simulation_seconds":  3.8712,
+                                           "paths_per_second":  258319
+                                       },
+                                       {
+                                           "trial":  2,
+                                           "simulation_seconds":  4.1188,
+                                           "paths_per_second":  242788
+                                       },
+                                       {
+                                           "trial":  3,
+                                           "simulation_seconds":  3.4976,
+                                           "paths_per_second":  285914
+                                       },
+                                       {
+                                           "trial":  4,
+                                           "simulation_seconds":  5.1158,
+                                           "paths_per_second":  195472
+                                       },
+                                       {
+                                           "trial":  5,
+                                           "simulation_seconds":  5.1594,
+                                           "paths_per_second":  193822
+                                       }
+                                   ],
+                        "median_simulation_seconds":  4.1188,
+                        "median_paths_per_second":  242788
+                    },
+                    {
+                        "simulator":  "Simulator-IV",
+                        "workers":  12,
+                        "trials":  [
+                                       {
+                                           "trial":  1,
+                                           "simulation_seconds":  3.0645,
+                                           "paths_per_second":  326315
+                                       },
+                                       {
+                                           "trial":  2,
+                                           "simulation_seconds":  3.4112,
+                                           "paths_per_second":  293156
+                                       },
+                                       {
+                                           "trial":  3,
+                                           "simulation_seconds":  4.1374,
+                                           "paths_per_second":  241700
+                                       },
+                                       {
+                                           "trial":  4,
+                                           "simulation_seconds":  5.5438,
+                                           "paths_per_second":  180383
+                                       },
+                                       {
+                                           "trial":  5,
+                                           "simulation_seconds":  3.6697,
+                                           "paths_per_second":  272499
+                                       }
+                                   ],
+                        "median_simulation_seconds":  3.6697,
+                        "median_paths_per_second":  272499
+                    }
+                ]
+}

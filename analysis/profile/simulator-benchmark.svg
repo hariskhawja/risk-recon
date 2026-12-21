@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="623" viewBox="0 0 980 623" role="img" aria-labelledby="title desc">
+  <title id="title">Monte Carlo Simulator Throughput</title>
+  <desc id="desc">Median simulation-only throughput across eight configurations, based on five trials per configuration.</desc>
+  <rect width="980" height="623" fill="#0a101b" />
+  <rect x="24" y="24" width="932" height="575" rx="16" fill="#121c2b" stroke="#314056" />
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#edf4ff">
+    <text x="56" y="78" font-size="33" font-weight="700">Monte Carlo Simulator Throughput</text>
+    <text x="56" y="111" font-size="16" fill="#b4c3d9">5 trials each · 1,000,000 paths × 252 trading days · Seed 42</text>
+    <text x="290" y="151" font-size="15" fill="#b4c3d9">Median paths per second</text>
+    <path d="M290 181V553" stroke="#314056" />
+    <text x="290" y="174" text-anchor="middle" font-size="12" fill="#b4c3d9">0</text>
+    <path d="M405 181V553" stroke="#314056" />
+    <text x="405" y="174" text-anchor="middle" font-size="12" fill="#b4c3d9">75,000</text>
+    <path d="M520 181V553" stroke="#314056" />
+    <text x="520" y="174" text-anchor="middle" font-size="12" fill="#b4c3d9">150,000</text>
+    <path d="M635 181V553" stroke="#314056" />
+    <text x="635" y="174" text-anchor="middle" font-size="12" fill="#b4c3d9">225,000</text>
+    <path d="M750 181V553" stroke="#314056" />
+    <text x="750" y="174" text-anchor="middle" font-size="12" fill="#b4c3d9">300,000</text>
+    <text x="56" y="222" font-size="16">Simulator-base</text>
+    <rect x="290" y="205" width="66" height="24" rx="4" fill="#619bff" />
+    <text x="368" y="222" font-size="14" font-weight="600">43,196</text>
+    <text x="56" y="265" font-size="16">Simulator-I</text>
+    <rect x="290" y="248" width="67" height="24" rx="4" fill="#619bff" />
+    <text x="369" y="265" font-size="14" font-weight="600">43,701</text>
+    <text x="56" y="308" font-size="16">Simulator-II</text>
+    <rect x="290" y="291" width="68" height="24" rx="4" fill="#619bff" />
+    <text x="370" y="308" font-size="14" font-weight="600">44,631</text>
+    <text x="56" y="351" font-size="16">Simulator-III</text>
+    <rect x="290" y="334" width="103" height="24" rx="4" fill="#619bff" />
+    <text x="405" y="351" font-size="14" font-weight="600">67,043</text>
+    <text x="56" y="394" font-size="16">Simulator-IV (6 workers)</text>
+    <rect x="290" y="377" width="358" height="24" rx="4" fill="#619bff" />
+    <text x="660" y="394" font-size="14" font-weight="600">233,679</text>
+    <text x="56" y="437" font-size="16">Simulator-IV (8 workers)</text>
+    <rect x="290" y="420" width="338" height="24" rx="4" fill="#619bff" />
+    <text x="640" y="437" font-size="14" font-weight="600">220,343</text>
+    <text x="56" y="480" font-size="16">Simulator-IV (10 workers)</text>
+    <rect x="290" y="463" width="372" height="24" rx="4" fill="#619bff" />
+    <text x="674" y="480" font-size="14" font-weight="600">242,788</text>
+    <rect x="290" y="506" width="418" height="24" rx="4" fill="#58dfbd" />
+    <text x="56" y="523" font-size="16">Simulator-IV (12 workers)</text>
+    <text x="720" y="523" font-size="14" font-weight="600">272,499</text>
+  </g>
+</svg>
