@@ -87,9 +87,9 @@
               <tr id="fastest"><th scope="row">C++ IV</th><td>12</td><td>272,499</td><td>3.6697</td></tr>
             </tbody>
           </table>
-          <p>*NumPy’s BLAS backend may use multiple threads. The benchmark did not record its thread count.</p>
-          <p>Each configuration ran five times on the same machine with one million paths, 252 trading days and seed 42. We reversed the order each round. NumPy vectorized each day across all paths. C++ ran each path from start to finish. Their random streams differ.</p>
-          <p>The timer covered simulation setup, sampling, portfolio updates and thread management. We excluded model loading and summary statistics. The 6.31× result compares median throughput for this workload and machine.</p>
+          <p>*Benchmarked against vectorized NumPy using its default BLAS configuration.</p>
+          <p>Each configuration ran five times on the same machine with one million paths, 252 trading days and seed 42. The order was reversed each round. NumPy vectorized each day across all paths. C++ ran each path from start to finish. Their random streams differ.</p>
+          <p>The timer covered simulation setup, sampling, portfolio updates and thread management. Model loading and summary statistics were excluded.</p>
           <div class="links">
             <a class="source" href="https://github.com/hariskhawja/risk-recon/blob/main/analysis/profile/simulator-benchmark.json">Raw benchmark data<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><use href="#out"/></svg></a>
             <a class="source" href="https://github.com/hariskhawja/risk-recon/blob/main/scripts/benchmark-simulators.ps1">Benchmark script<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><use href="#out"/></svg></a>
@@ -100,9 +100,9 @@
       <section class="wrap" id="model" aria-labelledby="model-title">
         <div>
           <h2 id="model-title">Portfolio data model</h2>
-          <p>We used <strong>4,232 trading days</strong> of returns for GLD, IWM, QQQ, SPY and TLT to estimate each ETF’s daily mean and a 5 × 5 covariance matrix. It captures how much each fund varies and how the funds move together.</p>
-          <p><strong>Cholesky decomposition</strong> factors that matrix as <span class="formula">Σ = LLᵀ</span>. Each day we draw five independent standard normals, z. Each row of L mixes those same draws for one ETF. Adding the historical means μ gives the day’s correlated normal returns, <span class="formula">r = μ + Lz</span>.</p>
-          <p>We reset each ETF to a 20% weight daily. After 252 days, the worst 5% of simulated paths averaged a <strong>12.745% loss</strong>, with a 95% Monte Carlo margin of 0.05 percentage points.</p>
+          <p><strong>4,232 trading days</strong> of returns for GLD, IWM, QQQ, SPY and TLT were used to estimate each ETF’s daily mean and a 5 × 5 covariance matrix. It captures how much each fund varies and how the funds move together.</p>
+          <p><strong>Cholesky decomposition</strong> factors the covariance matrix as <span class="formula">Σ = LLᵀ</span>. Each simulated day begins with a vector z of five independent standard normal draws. Each row of L combines those draws to generate a shock for one ETF. Adding the historical means μ to the correlated shocks gives the day’s returns, <span class="formula">r = μ + Lz</span>.</p>
+          <p>Each ETF is reset to a 20% weight daily. After 252 days, the worst 5% of simulated paths averaged a <strong>12.745% loss</strong>, with a 95% Monte Carlo margin of 0.05 percentage points.</p>
           <div class="links">
             <a class="source" href="https://github.com/hariskhawja/risk-recon/blob/main/analysis/data.ipynb">Data analysis<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><use href="#out"/></svg></a>
             <a class="source" href="https://github.com/hariskhawja/risk-recon/blob/main/analysis/simulation.ipynb">Simulation notebook<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><use href="#out"/></svg></a>
@@ -127,20 +127,20 @@
         </div>
         <ol>
           <li>
-            <h3>One path at a time</h3>
-            <p>We reused a five-element buffer for the daily shocks and kept only the final return of each path. A million results take <strong>8 MB</strong> in double precision, regardless of how many days we simulate.</p>
+            <h3>Baseline C++ implementation</h3>
+            <p>The simulator reuses a five-element buffer for daily shocks and stores only the final return of each path. One million double-precision results require <strong>8 MB</strong>, regardless of the simulation horizon.</p>
           </li>
           <li>
-            <h3>Fewer allocations and copies</h3>
-            <p>Fixed-size <code>std::array</code> storage for means and weights removed two heap allocations. We built CSV and Cholesky rows in place and parsed arguments with <code>std::string_view</code> to avoid temporary strings. These changes reduced setup work outside the timer.</p>
+            <h3>Greater memory efficiency</h3>
+            <p>Fixed-size <code>std::array</code> containers for means and weights eliminate two heap allocations. Building CSV and Cholesky rows in place avoids unnecessary copies. Parsing arguments with <code>std::string_view</code> avoids temporary strings. These changes reduce setup work outside the timed simulation.</p>
           </li>
           <li>
             <h3>Faster normal sampling</h3>
             <p>Random number generation and normal sampling took <strong>62.6%</strong> of Simulator II’s profiled runtime. The Ziggurat algorithm handles most draws with a table lookup and a quick check, raising throughput to 67,043 paths per second.</p>
           </li>
           <li>
-            <h3>Parallel paths, shared memory</h3>
-            <p>Workers share one read-only model. Each has its own random number generator and writes directly to a separate slice of the preallocated output, so there’s no copying or merging of results. <strong>12 workers</strong> gave the highest median throughput.</p>
+            <h3>Parallel computing and shared memory</h3>
+            <p>Workers share a read-only model. Each worker uses a separate random number generator and writes directly to a distinct slice of the preallocated output, eliminating the need to copy or merge results. Of the configurations tested, <strong>12 workers</strong> delivered the highest median throughput.</p>
           </li>
         </ol>
       </section>
