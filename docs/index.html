@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#08090a">
+    <meta name="description" content="Risk Recon's C++20 engine simulated one million portfolio paths in 3.67 seconds, achieving 6.31× the throughput of vectorized NumPy on this benchmark.">
+    <title>Risk Recon — Monte Carlo portfolio simulation</title>
+    <link rel="icon" href="recon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="benchmark.js" defer></script>
+    <script src="model.js" defer></script>
+    <script src="simulation.js" defer></script>
+  </head>
+  <body id="top">
+    <header class="wrap">
+      <a class="brand" href="#top"><img src="recon.svg" alt="" width="46" height="43">Risk Recon</a>
+      <nav aria-label="Main">
+        <a href="#benchmark">Benchmark</a>
+        <a href="#model">Data model</a>
+        <a href="#engine">C++ engine</a>
+        <a class="github" href="https://github.com/hariskhawja/risk-recon">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+            <path d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.58.11.79-.25.79-.56v-2.14c-3.21.7-3.89-1.36-3.89-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0C17.12 5.19 18.09 5.5 18.09 5.5c.62 1.6.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.42.36.79 1.06.79 2.14v3.16c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .8Z"/>
+          </svg>
+          GitHub
+          <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path id="out" d="M4 16 16 4M5 4h11v11"/></svg>
+        </a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="headline">
+        <div class="wrap">
+          <div class="intro">
+            <h1 id="headline"><span>6.31×</span> faster<br>than NumPy.</h1>
+            <p>Risk Recon’s C++20 Monte Carlo engine simulated one million portfolio paths over 252 trading days in <strong>3.67 seconds</strong> on 12 CPU workers.</p>
+            <a class="primary" href="#benchmark">View benchmark
+              <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v16m-7-7 7 7 7-7"/></svg>
+            </a>
+          </div>
+          <canvas role="img" aria-label="An illustrative sample of 96 simulated portfolio paths over 252 trading days. Time runs left to right, height shows cumulative return and depth separates paths."></canvas>
+        </div>
+      </section>
+
+      <section class="wrap" id="benchmark" aria-labelledby="benchmark-title">
+        <div class="section-head">
+          <div>
+            <h2 id="benchmark-title">Benchmark</h2>
+            <p>Median of five runs. <span id="direction">Higher is better.</span></p>
+          </div>
+          <div class="switch" role="group" aria-label="Benchmark metric" hidden>
+            <button type="button" aria-pressed="true">Throughput</button>
+            <button type="button" aria-pressed="false">Runtime</button>
+          </div>
+        </div>
+        <div class="comparison" aria-live="polite" aria-atomic="true">
+          <div class="row">
+            <div class="engine">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13Z"/><path d="M16 12a5 5 0 1 0 0 8M17 16h3m-1.5-1.5v3M22 16h3m-1.5-1.5v3"/></svg>
+              <span>C++20 <small>12 workers</small></span>
+            </div>
+            <div class="track"><div class="bar"></div></div>
+            <div class="measurement"><b>272,499</b> <span>paths/s</span></div>
+          </div>
+          <div class="row">
+            <div class="engine">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13ZM3 9.5 16 17l13-7.5M16 17v13M9.5 6l13 7.3M22.5 6l-13 7.3V26M3 16l13 7.5M20 24v-6l5 3v-6"/></svg>
+              <span>NumPy <small>Vectorized</small></span>
+            </div>
+            <div class="track"><div class="bar"></div></div>
+            <div class="measurement"><b>43,196</b> <span>paths/s</span></div>
+          </div>
+        </div>
+        <details class="configurations">
+          <summary>All eight configurations and timing method</summary>
+          <table>
+            <caption>Median simulation results on the benchmark machine</caption>
+            <thead><tr><th scope="col">Simulator</th><th scope="col">Workers</th><th scope="col">Paths/s</th><th scope="col">Seconds</th></tr></thead>
+            <tbody>
+              <tr id="numpy"><th scope="row">NumPy</th><td>BLAS*</td><td>43,196</td><td>23.1502</td></tr>
+              <tr><th scope="row">C++ I</th><td>1</td><td>43,701</td><td>22.8825</td></tr>
+              <tr><th scope="row">C++ II</th><td>1</td><td>44,631</td><td>22.4059</td></tr>
+              <tr><th scope="row">C++ III</th><td>1</td><td>67,043</td><td>14.9158</td></tr>
+              <tr><th scope="row">C++ IV</th><td>6</td><td>233,679</td><td>4.2794</td></tr>
+              <tr><th scope="row">C++ IV</th><td>8</td><td>220,343</td><td>4.5384</td></tr>
+              <tr><th scope="row">C++ IV</th><td>10</td><td>242,788</td><td>4.1188</td></tr>
+              <tr id="fastest"><th scope="row">C++ IV</th><td>12</td><td>272,499</td><td>3.6697</td></tr>
+            </tbody>
+          </table>
+          <p>*NumPy’s BLAS backend may use multiple threads. The benchmark did not record its thread count.</p>
+          <p>Each configuration ran five times on the same machine with one million paths, 252 trading days and seed 42. We reversed the order each round. NumPy vectorized each day across all paths. C++ ran each path from start to finish. Their random streams differ.</p>
+          <p>The timer covered simulation setup, sampling, portfolio updates and thread management. We excluded model loading and summary statistics. The 6.31× result compares median throughput for this workload and machine.</p>
+          <div class="links">
+            <a class="source" href="https://github.com/hariskhawja/risk-recon/blob/main/analysis/profile/simulator-benchmark.json">Raw benchmark data<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><use href="#out"/></svg></a>
+            <a class="source" href="https://github.com/hariskhawja/risk-recon/blob/main/scripts/benchmark-simulators.ps1">Benchmark script<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><use href="#out"/></svg></a>
+          </div>
+        </details>
+      </section>
+
+      <section class="wrap" id="model" aria-labelledby="model-title">
+        <div>
+          <h2 id="model-title">Portfolio data model</h2>
+          <p>We used <strong>4,232 trading days</strong> of returns for GLD, IWM, QQQ, SPY and TLT to estimate each ETF’s daily mean and a 5 × 5 covariance matrix. It captures how much each fund varies and how the funds move together.</p>
+          <p><strong>Cholesky decomposition</strong> factors that matrix as <span class="formula">Σ = LLᵀ</span>. Each day we draw five independent standard normals, z. Each row of L mixes those same draws for one ETF. Adding the historical means μ gives the day’s correlated normal returns, <span class="formula">r = μ + Lz</span>.</p>
+          <p>We reset each ETF to a 20% weight daily. After 252 days, the worst 5% of simulated paths averaged a <strong>12.745% loss</strong>, with a 95% Monte Carlo margin of 0.05 percentage points.</p>
+          <div class="links">
+            <a class="source" href="https://github.com/hariskhawja/risk-recon/blob/main/analysis/data.ipynb">Data analysis<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><use href="#out"/></svg></a>
+            <a class="source" href="https://github.com/hariskhawja/risk-recon/blob/main/analysis/simulation.ipynb">Simulation notebook<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><use href="#out"/></svg></a>
+          </div>
+        </div>
+        <figure class="matrix" hidden>
+          <div class="switch" role="group" aria-label="Matrix view">
+            <button type="button" aria-pressed="true">Correlation</button>
+            <button type="button" aria-pressed="false">Covariance</button>
+            <button type="button" aria-pressed="false">Cholesky</button>
+          </div>
+          <table aria-describedby="matrix-note"></table>
+          <figcaption id="matrix-note" aria-live="polite"></figcaption>
+        </figure>
+      </section>
+
+      <section class="wrap" id="engine" aria-labelledby="engine-title">
+        <div>
+          <h2 id="engine-title">C++ engine</h2>
+          <p>Four versions took the same model from <strong>43,701</strong> to <strong>272,499 paths per second.</strong></p>
+          <a class="source" href="https://github.com/hariskhawja/risk-recon/tree/main/src">Compare the simulators<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><use href="#out"/></svg></a>
+        </div>
+        <ol>
+          <li>
+            <h3>One path at a time</h3>
+            <p>We reused a five-element buffer for the daily shocks and kept only the final return of each path. A million results take <strong>8 MB</strong> in double precision, regardless of how many days we simulate.</p>
+          </li>
+          <li>
+            <h3>Fewer allocations and copies</h3>
+            <p>Fixed-size <code>std::array</code> storage for means and weights removed two heap allocations. We built CSV and Cholesky rows in place and parsed arguments with <code>std::string_view</code> to avoid temporary strings. These changes reduced setup work outside the timer.</p>
+          </li>
+          <li>
+            <h3>Faster normal sampling</h3>
+            <p>Random number generation and normal sampling took <strong>62.6%</strong> of Simulator II’s profiled runtime. The Ziggurat algorithm handles most draws with a table lookup and a quick check, raising throughput to 67,043 paths per second.</p>
+          </li>
+          <li>
+            <h3>Parallel paths, shared memory</h3>
+            <p>Workers share one read-only model. Each has its own random number generator and writes directly to a separate slice of the preallocated output, so there’s no copying or merging of results. <strong>12 workers</strong> gave the highest median throughput.</p>
+          </li>
+        </ol>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>Risk Recon by <a href="https://hariskhawja.com">Haris Khawja</a></span>
+      <a class="source" href="https://github.com/hariskhawja/risk-recon">View on GitHub<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><use href="#out"/></svg></a>
+    </footer>
+  </body>
+</html>
