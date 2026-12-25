@@ -4,11 +4,11 @@ Risk Recon estimates the downside risk of an equal-weight ETF portfolio and benc
 
 ## 1. Portfolio risk analysis
 
-The [historical analysis](analysis/data.ipynb) used 4,232 daily return observations for GLD, IWM, QQQ, SPY, and TLT. The strongest positive correlations were **QQQ–SPY (0.930)**, **IWM–SPY (0.881)**, and **IWM–QQQ (0.792)**. TLT was negatively correlated with those three equity ETFs (−0.217 to −0.283) in the sample.
+The [historical analysis](analysis/data.ipynb) used 4,232 daily return observations for GLD, IWM, QQQ, SPY, and TLT. The strongest positive correlations were **QQQ–SPY (0.930)**, **IWM–SPY (0.881)**, and **IWM–QQQ (0.792)**. TLT was negatively correlated with those three equity ETFs (−0.283 to −0.217) in the sample.
 
 ![Heatmap of historical ETF daily return correlations](analysis/etf-correlations.png)
 
-The [simulation notebook](analysis/simulation.ipynb) uses a Cholesky factor of the historical covariance matrix to turn five independent normal shocks into correlated shocks. Adding the historical means gives five simulated ETF returns per day. The portfolio applies a fixed **20% weight per ETF** daily and compounds returns over **252 trading days** on each of **1,000,000 independent paths** (seed 42).
+The [simulation notebook](analysis/simulation.ipynb) uses a Cholesky factor of the historical covariance matrix to turn five independent normal shocks into correlated shocks. Adding the historical means gives five simulated ETF returns per day. The simulation applies a fixed **20% weight per ETF** each day and compounds portfolio returns over **252 trading days** on each of **1,000,000 independent paths** (seed 42).
 
 ![Simulated portfolio paths and terminal return distribution](analysis/portfolio-simulation.png)
 
@@ -23,8 +23,8 @@ VaR is the loss cutoff for the worst 5% of terminal outcomes; expected shortfall
 
 ## 2. Monte Carlo optimization
 
-1. **[NumPy baseline](scripts/simulator-base.py):** Vectorizes across paths one day at a time. Normal draws and array operations run in compiled native code, and matrix products can use an optimized BLAS backend. This is a comparison against vectorized NumPy.
-2. **[Simulator I](src/simulator-I.cpp) → [Simulator II](src/simulator-II.cpp):** Ported the model to C++20, then used AI-assisted review to improve the implementation. II uses fixed-size arrays for means and weights, string views to avoid temporary strings during argument parsing, and in-place construction for CSV rows. The C++ simulation processes one path at a time, reusing a five-element vector for the independent normal draws on each trading day rather than building daily arrays for all paths.
+1. **[NumPy baseline](scripts/simulator-base.py):** Vectorizes across paths one day at a time. Normal draws and array operations run in compiled native code, and matrix products can use an optimized BLAS backend.
+2. **[Simulator I](src/simulator-I.cpp) → [Simulator II](src/simulator-II.cpp):** Simulator I ports the model to C++20. Following AI-assisted review, Simulator II uses fixed-size arrays for means and weights, string views to avoid temporary strings during argument parsing, and in-place construction for CSV rows. The C++ simulation processes one path at a time, reusing a five-element vector for the independent normal draws on each trading day rather than building daily arrays for all paths.
 3. **[Simulator III](src/simulator-III.cpp):** Profiling showed that normal sampling and RNG took **62.6%** of II’s instrumented runtime. III switched from `std::normal_distribution` to Ziggurat, which uses precomputed tables and cheap acceptance checks for most draws, reserving expensive transcendental calculations for less common cases.
 4. **[Simulator IV](src/simulator-IV.cpp):** Splits independent paths among workers. Each worker reads the shared model, owns its RNG, and writes to its own slice of the terminal-return vector. The benchmark compares **6, 8, 10, and 12 workers**.
 
@@ -34,7 +34,7 @@ See also the [Simulator III profile](analysis/profile/simulator-III-profile.svg)
 
 ![Median simulation throughput for NumPy and C++ simulators across five trials per configuration](analysis/profile/simulator-benchmark.svg)
 
-The [benchmark data](analysis/profile/simulator-benchmark.json) records five trials per configuration, run sequentially and alternating forward and reverse order between rounds. Each trial used 1,000,000 paths, 252 days, and seed 42. The chart compares median **simulation-only** throughput, excluding model loading and summary statistics. On this benchmark, Simulator IV with 12 workers outperformed the vectorized NumPy baseline by 6.31× in median simulation throughput.
+The [benchmark data](analysis/profile/simulator-benchmark.json) records five trials per configuration, with configurations run sequentially in forward order in one round and reverse order in the next, alternating throughout. Each trial used 1,000,000 paths, 252 days, and seed 42. The chart compares median **simulation-only** throughput, excluding model loading and summary statistics. On this benchmark, Simulator IV with 12 workers achieved 6.31× the median simulation throughput of the vectorized NumPy baseline.
 
 ## Run locally
 
@@ -47,7 +47,7 @@ python scripts/simulator-base.py
 python scripts/simulator-base.py analysis/exports 10000 252 42
 ```
 
-The script needs NumPy. With no arguments it loads the defaults from the notebook's exported model. The optional positional arguments are the model directory, path count, trading days, and seed. Like C++, it prints terminal risk metrics and simulation time without writing files. Plots, daily percentiles, and precision checks stay in the notebook.
+The script needs NumPy. When run without arguments, the script loads the defaults from the notebook's exported model. The optional positional arguments are the model directory, path count, trading days, and seed. Like the C++ simulators, the Python script prints terminal risk metrics and simulation time without writing files. Plots, daily percentiles, and precision checks stay in the notebook.
 
 ### C++ simulators
 
@@ -75,6 +75,6 @@ The executable reads the notebook's labeled mean, Cholesky, and portfolio weight
 
 ### Comparing timings
 
-All timers start after model loading and stop when terminal returns are ready. They include RNG setup, simulation allocations, draws, and wealth updates (plus thread startup and joining when IV uses multiple workers), but not summary statistics or printing. C++ loops over paths first; NumPy loops over days first and its BLAS library may use multiple threads. For a one-thread comparison, run IV with `1` worker and set and verify the appropriate BLAS thread limit before launching Python.
+All timers start after model loading and stop when terminal returns are ready. They include RNG setup, simulation allocations, draws, and wealth updates (plus thread startup and joining when IV uses multiple workers), but not summary statistics or printing. The C++ simulators loop over paths first; NumPy loops over days first, and the BLAS library may use multiple threads. For a one-thread comparison, run IV with `1` worker and set and verify the appropriate BLAS thread limit before launching Python.
 
 To measure how IV scales, keep the model, path count, horizon, and seed fixed and vary only the worker count (`1`, `2`, `4`, and so on). Use a Release build, run each configuration several times, and compare median simulation times.
